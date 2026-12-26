@@ -101,6 +101,15 @@ service cloud.firestore {
           && validWorkoutSession(userId);
         allow delete: if false;
       }
+
+      match /coachRecommendations/{recommendationId} {
+        allow read: if isOwner(userId);
+        allow create, update, delete: if false;
+      }
+    }
+
+    match /coachRateLimits/{userId} {
+      allow read, write: if false;
     }
   }
 }

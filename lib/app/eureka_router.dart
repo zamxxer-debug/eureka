@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import '../core/firebase/firebase_providers.dart';
 import '../features/auth/presentation/auth_screen.dart';
 import '../features/design_system/presentation/design_system_gallery_screen.dart';
+import '../features/coach/presentation/coach_screen.dart';
+import '../features/engagement/presentation/engagement_screen.dart';
 import '../features/cardio/presentation/cardio_screen.dart';
 import '../features/nutrition/presentation/nutrition_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
@@ -79,6 +81,11 @@ final routerProvider = Provider.autoDispose<GoRouter>((ref) {
         path: '/recovery',
         builder: (context, state) => const RecoveryScreen(),
       ),
+      GoRoute(
+        path: '/community',
+        builder: (context, state) => const EngagementScreen(),
+      ),
+      GoRoute(path: '/coach', builder: (context, state) => const CoachScreen()),
       if (kDebugMode)
         GoRoute(
           path: '/design-system',

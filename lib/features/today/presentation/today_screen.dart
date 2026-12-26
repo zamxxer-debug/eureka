@@ -60,6 +60,18 @@ class TodayScreen extends ConsumerWidget {
                       variant: AppButtonVariant.secondary,
                       onPressed: () => context.go('/recovery'),
                     ),
+                    AppButton(
+                      label: 'Community',
+                      icon: Icons.groups_outlined,
+                      variant: AppButtonVariant.secondary,
+                      onPressed: () => context.go('/community'),
+                    ),
+                    AppButton(
+                      label: 'AI coach',
+                      icon: Icons.auto_awesome,
+                      variant: AppButtonVariant.secondary,
+                      onPressed: () => context.go('/coach'),
+                    ),
                   ],
                 ),
               ],

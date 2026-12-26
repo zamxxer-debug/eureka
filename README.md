@@ -55,4 +55,5 @@ The Firestore rules test package requires Node.js 24.12 or later. The current
 phase includes email authentication, onboarding, profile rules, a saved starter
 plan, offline-cached workout sessions, Today, Progress, nutrition search/logging,
 cardio location previews, and consent-based recovery health previews.
-Engagement and AI coaching remain future work.
+Engagement controls and an opt-in, rate-limited Cloud Function coach are also
+available. Release preparation remains in progress.
