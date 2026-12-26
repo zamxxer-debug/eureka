@@ -16,7 +16,7 @@ successful workflow run, download the `eureka-android-demo` artifact, extract
 `app-release.apk`, then transfer it to the Android phone and open it. Approve
 the Android prompt to install apps from that source if asked. The APK is
 signed with the CI debug key for testing only and is not suitable for Play
-Store distribution.
+Store distribution. The Android build requires Android 8.0 (API 26) or later.
 
 ## Development preview and Firebase emulators
 
