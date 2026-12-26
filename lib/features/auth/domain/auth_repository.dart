@@ -10,4 +10,6 @@ abstract interface class AuthRepository {
   Future<void> sendPasswordResetEmail({required String email});
 
   Future<void> signOut();
+
+  Future<void> deleteAccount();
 }

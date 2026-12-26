@@ -8,9 +8,9 @@ import '../domain/workout_models.dart';
 import '../domain/workout_repository.dart';
 
 class LocalWorkoutRepository implements WorkoutRepository {
-  LocalWorkoutRepository(this._firestore, this._uid);
+  LocalWorkoutRepository(this._uid, {this._firestore});
 
-  final FirebaseFirestore _firestore;
+  final FirebaseFirestore? _firestore;
   final String _uid;
   static const _activeKey = 'eureka.activeWorkout';
   static const _completedKey = 'eureka.completedWorkouts';
@@ -112,7 +112,7 @@ class LocalWorkoutRepository implements WorkoutRepository {
     rawCompleted.insert(0, jsonEncode(completed.toJson()));
     await preferences.setStringList(_completedKeyForUser, rawCompleted);
 
-    await _queueSync(completed.id);
+    if (_firestore != null) await _queueSync(completed.id);
     await syncPending();
     return completed;
   }
@@ -137,6 +137,8 @@ class LocalWorkoutRepository implements WorkoutRepository {
 
   @override
   Future<void> syncPending() async {
+    final firestore = _firestore;
+    if (firestore == null) return;
     final preferences = await SharedPreferences.getInstance();
     final queue = preferences.getStringList(_syncKeyForUser) ?? <String>[];
     final remaining = <String>[];
@@ -152,7 +154,7 @@ class LocalWorkoutRepository implements WorkoutRepository {
       }
       if (session == null) continue;
       try {
-        await _firestore
+        await firestore
             .collection('users')
             .doc(_uid)
             .collection('workoutSessions')

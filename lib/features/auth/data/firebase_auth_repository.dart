@@ -58,6 +58,17 @@ class FirebaseAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() => _auth.signOut();
 
+  @override
+  Future<void> deleteAccount() async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+    try {
+      await user.delete();
+    } on firebase.FirebaseAuthException catch (error) {
+      throw _mapFailure(error);
+    }
+  }
+
   AuthFailure _mapFailure(firebase.FirebaseAuthException error) {
     final reason = switch (error.code) {
       'invalid-credential' ||

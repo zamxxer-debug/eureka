@@ -52,6 +52,9 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() async => _setCurrentUser(null);
 
+  @override
+  Future<void> deleteAccount() async => _setCurrentUser(null);
+
   void _setCurrentUser(AuthUser? user) {
     _currentUser = user;
     _changes.add(user);

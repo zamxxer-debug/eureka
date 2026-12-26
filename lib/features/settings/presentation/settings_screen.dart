@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/design_system/eureka_design_system.dart';
+import '../../../core/app_mode.dart';
 import '../../../core/firebase/firebase_providers.dart';
 
 final unitsProvider = NotifierProvider<UnitsController, bool>(
@@ -225,12 +226,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _deleteAccount() async {
     setState(() => _deleting = true);
     try {
-      final functions = FirebaseFunctions.instanceFor(region: 'us-central1');
-      if (kDebugMode) {
-        functions.useFunctionsEmulator('127.0.0.1', 5001);
+      if (isLocalDemo) {
+        await ref.read(authRepositoryProvider).deleteAccount();
+      } else {
+        final functions = FirebaseFunctions.instanceFor(region: 'us-central1');
+        if (kDebugMode) {
+          functions.useFunctionsEmulator('127.0.0.1', 5001);
+        }
+        await functions.httpsCallable('deleteMyAccount').call();
+        await ref.read(authRepositoryProvider).signOut();
       }
-      await functions.httpsCallable('deleteMyAccount').call();
-      await ref.read(authRepositoryProvider).signOut();
     } catch (_) {
       if (mounted) {
         setState(

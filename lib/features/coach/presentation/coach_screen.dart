@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/eureka_design_system.dart';
+import '../../../core/app_mode.dart';
 
 class CoachScreen extends ConsumerStatefulWidget {
   const CoachScreen({super.key});
@@ -104,6 +105,12 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
       _advice = null;
     });
     try {
+      if (isLocalDemo) {
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        if (!mounted) return;
+        setState(() => _advice = _localAdvice(prompt));
+        return;
+      }
       final functions = FirebaseFunctions.instanceFor(region: 'us-central1');
       if (kDebugMode) {
         functions.useFunctionsEmulator('127.0.0.1', 5001);
@@ -124,5 +131,18 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  String _localAdvice(String prompt) {
+    final normalized = prompt.toLowerCase();
+    if (normalized.contains('chest pain') ||
+        normalized.contains("can't breathe") ||
+        normalized.contains('fainting')) {
+      return 'Stop activity and seek urgent professional help for chest pain, trouble breathing, fainting, or other emergency symptoms.';
+    }
+    if (normalized.contains('calorie') || normalized.contains('weight loss')) {
+      return 'Keep any nutrition change modest and sustainable. Avoid aggressive restriction; consult a qualified clinician for personal calorie guidance.';
+    }
+    return 'Demo suggestion: start with 2–3 moderate sessions per week, leave a few comfortable reps in reserve, and increase training gradually. This is general guidance, not medical advice.';
   }
 }

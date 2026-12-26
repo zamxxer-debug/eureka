@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/firebase/firebase_providers.dart';
+import '../../../core/app_mode.dart';
 import '../data/local_workout_repository.dart';
 import '../domain/workout_models.dart';
 import '../domain/workout_repository.dart';
@@ -12,7 +13,10 @@ final workoutRepositoryProvider = Provider<WorkoutRepository>((ref) {
   if (uid == null) {
     throw StateError('A signed-in account is required for workout storage.');
   }
-  return LocalWorkoutRepository(FirebaseFirestore.instance, uid);
+  return LocalWorkoutRepository(
+    uid,
+    firestore: isLocalDemo ? null : FirebaseFirestore.instance,
+  );
 });
 
 final activeWorkoutProvider = FutureProvider.autoDispose<WorkoutSession?>((

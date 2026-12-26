@@ -128,7 +128,7 @@ void main() {
     );
   });
 
-  testWidgets('password reset confirmation does not reveal account existence', (
+  testWidgets('local demo does not offer remote password reset', (
     tester,
   ) async {
     final authRepository = FakeAuthRepository();
@@ -150,17 +150,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.enterText(
-      find.byKey(const ValueKey('auth-email')),
-      'member@example.com',
-    );
-    await tester.tap(find.text('Forgot password?'));
-    await tester.pumpAndSettle();
-
-    expect(
-      find.text('If an account matches, a password reset link has been sent.'),
-      findsOneWidget,
-    );
-    expect(authRepository.resetRequests, ['member@example.com']);
+    expect(find.text('LOCAL DEMO · Data stays on this device'), findsOneWidget);
+    expect(find.text('Forgot password?'), findsNothing);
+    expect(authRepository.resetRequests, isEmpty);
   });
 }

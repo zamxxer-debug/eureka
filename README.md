@@ -2,9 +2,26 @@
 
 Eureka is a fitness companion built with Flutter and Material 3.
 
+## Install the local Android demo
+
+The app defaults to local-demo mode and does not initialize Firebase or require
+a Firebase project or subscription. Create a demo account with any valid email
+and a password of at least eight characters. The profile, workout log, and
+settings are stored on the device; uninstalling the app removes that data.
+Account credentials are local demo credentials, not production authentication.
+The coach, location, and health-data integrations are simulated in this mode.
+
+Every push and pull request builds an Android APK. In GitHub, open the
+successful workflow run, download the `eureka-android-demo` artifact, extract
+`app-release.apk`, then transfer it to the Android phone and open it. Approve
+the Android prompt to install apps from that source if asked. The APK is
+signed with the CI debug key for testing only and is not suitable for Play
+Store distribution.
+
 ## Development preview and Firebase emulators
 
-The app opens to email authentication, then guides new accounts through a
+When `LOCAL_DEMO=false` is supplied at build time, the app opens to Firebase
+email authentication, then guides new accounts through a
 four-question onboarding flow and saves a personalized starter plan. The
 design-system gallery remains available at `/design-system` in debug builds.
 
@@ -24,6 +41,9 @@ In a second terminal, start the web preview:
 ```sh
 flutter run -d web-server --web-port 8080 --web-hostname 0.0.0.0
 ```
+
+To build a Firebase-backed version, pass `--dart-define=LOCAL_DEMO=false` and
+configure the Firebase runtime values documented below.
 
 Run the available checks with:
 

@@ -7,10 +7,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/eureka_design_system.dart';
+import '../../../core/app_mode.dart';
 import '../../../core/platform/location_service.dart';
 
 final locationServiceProvider = Provider<LocationService>(
-  (ref) => kIsWeb ? WebLocationService() : PhoneLocationService(),
+  (ref) =>
+      isLocalDemo || kIsWeb ? WebLocationService() : PhoneLocationService(),
 );
 
 class CardioScreen extends ConsumerStatefulWidget {

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/eureka_design_system.dart';
+import '../../../core/app_mode.dart';
 import '../../../core/firebase/firebase_providers.dart';
 import '../domain/auth_failure.dart';
 
@@ -66,7 +67,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                 ),
                 const SizedBox(height: AppSpacing.x1),
                 Text(
-                  creatingAccount
+                  isLocalDemo
+                      ? 'Local demo account. Your profile and activity stay on this phone.'
+                      : creatingAccount
                       ? 'Create an account to save your plan and keep your progress.'
                       : 'Sign in to pick up where you left off.',
                   style: theme.textTheme.bodyLarge?.copyWith(
@@ -129,7 +132,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                               ? null
                               : (_) => _submit(),
                         ),
-                        if (!creatingAccount)
+                        if (!creatingAccount && !isLocalDemo)
                           Align(
                             alignment: Alignment.centerRight,
                             child: TextButton(

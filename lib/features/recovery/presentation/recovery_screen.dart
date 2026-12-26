@@ -4,10 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/eureka_design_system.dart';
+import '../../../core/app_mode.dart';
 import '../../../core/platform/health_service.dart';
 
 final healthServiceProvider = Provider<HealthService>(
-  (ref) => kIsWeb ? WebHealthService() : PhoneHealthService(),
+  (ref) => isLocalDemo || kIsWeb ? WebHealthService() : PhoneHealthService(),
 );
 
 final recoveryProvider = FutureProvider.autoDispose<RecoverySample?>((ref) {
