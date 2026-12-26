@@ -57,3 +57,16 @@ plan, offline-cached workout sessions, Today, Progress, nutrition search/logging
 cardio location previews, and consent-based recovery health previews.
 Engagement controls and an opt-in, rate-limited Cloud Function coach are also
 available. Release preparation remains in progress.
+
+## Release checklist
+
+- Create a Firebase project and supply platform app IDs through the documented
+  `FIREBASE_*` launch variables.
+- Configure Android/iOS signing, Health Connect/HealthKit capabilities, location
+  permission strings, notification permissions, and barcode camera permissions.
+- Replace the starter app icons and launch artwork with approved Eureka assets.
+- Replace the deterministic Cloud Function coach response with an approved
+  provider integration before handling live user prompts.
+- Deploy App Check, Functions, Messaging, Storage, and Firestore rules only after
+  reviewing the emulator suite and production privacy requirements.
+- Run `flutter analyze`, `flutter test`, and the Firebase emulator suite as CI gates.

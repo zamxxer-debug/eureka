@@ -13,6 +13,7 @@ import '../features/nutrition/presentation/nutrition_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/recovery/presentation/recovery_screen.dart';
+import '../features/settings/presentation/settings_screen.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../features/workouts/presentation/workout_library_screen.dart';
 import 'app_session.dart';
@@ -86,6 +87,10 @@ final routerProvider = Provider.autoDispose<GoRouter>((ref) {
         builder: (context, state) => const EngagementScreen(),
       ),
       GoRoute(path: '/coach', builder: (context, state) => const CoachScreen()),
+      GoRoute(
+        path: '/settings',
+        builder: (context, state) => const SettingsScreen(),
+      ),
       if (kDebugMode)
         GoRoute(
           path: '/design-system',

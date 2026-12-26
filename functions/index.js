@@ -4,6 +4,7 @@ const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 
 if (getApps().length === 0) initializeApp();
 const db = getFirestore();
+const { getAuth } = require("firebase-admin/auth");
 
 const dangerousTerms = [
   "chest pain",
@@ -29,6 +30,64 @@ function safeCoachAdvice(prompt) {
 }
 
 exports.safeCoachAdviceForTest = safeCoachAdvice;
+
+exports.exportMyData = onCall(
+  { region: "us-central1", maxInstances: 10 },
+  async (request) => {
+    if (!request.auth) {
+      throw new HttpsError("unauthenticated", "Sign in to export data.");
+    }
+    const uid = request.auth.uid;
+    const profile = await db.collection("users").doc(uid).get();
+    const workouts = await db
+      .collection("users")
+      .doc(uid)
+      .collection("workoutSessions")
+      .get();
+    const recommendations = await db
+      .collection("users")
+      .doc(uid)
+      .collection("coachRecommendations")
+      .get();
+    return {
+      exportedAtEpochMillis: Date.now(),
+      profile: profile.exists ? profile.data() : null,
+      workoutSessions: workouts.docs.map((doc) => doc.data()),
+      coachRecommendations: recommendations.docs.map((doc) => doc.data()),
+    };
+  },
+);
+
+exports.deleteMyAccount = onCall(
+  { region: "us-central1", maxInstances: 5 },
+  async (request) => {
+    if (!request.auth) {
+      throw new HttpsError("unauthenticated", "Sign in to delete your account.");
+    }
+    const uid = request.auth.uid;
+    const userRef = db.collection("users").doc(uid);
+    const subcollections = [
+      "workoutSessions",
+      "coachRecommendations",
+      "nutritionDays",
+      "cardioSessions",
+      "recoverySnapshots",
+      "engagement",
+    ];
+    for (const name of subcollections) {
+      const documents = await userRef.collection(name).listDocuments();
+      if (documents.length > 0) {
+        const batch = db.batch();
+        for (const document of documents) batch.delete(document);
+        await batch.commit();
+      }
+    }
+    await db.collection("coachRateLimits").doc(uid).delete();
+    await userRef.delete();
+    await getAuth().deleteUser(uid);
+    return { deleted: true };
+  },
+);
 
 exports.getCoachAdvice = onCall(
   { region: "us-central1", maxInstances: 10 },

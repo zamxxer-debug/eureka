@@ -20,6 +20,11 @@ class TodayScreen extends ConsumerWidget {
         title: const Text('Today'),
         actions: [
           IconButton(
+            tooltip: 'Settings',
+            onPressed: () => context.go('/settings'),
+            icon: const Icon(Icons.settings_outlined),
+          ),
+          IconButton(
             tooltip: 'View progress',
             onPressed: () => context.go('/progress'),
             icon: const Icon(Icons.insights),
