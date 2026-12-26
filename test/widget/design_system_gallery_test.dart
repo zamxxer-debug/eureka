@@ -1,4 +1,6 @@
 import 'package:eureka/app/eureka_app.dart';
+import 'package:eureka/core/design_system/app_theme.dart';
+import 'package:eureka/features/design_system/presentation/design_system_gallery_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,7 +11,7 @@ void main() {
   testWidgets('gallery renders shared components and switches themes', (
     tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: EurekaApp()));
+    await tester.pumpWidget(const ProviderScope(child: _GalleryHarness()));
 
     expect(find.text('Built for your next breakthrough.'), findsOneWidget);
     expect(find.text('Primary action'), findsOneWidget);
@@ -32,7 +34,7 @@ void main() {
   });
 
   testWidgets('bottom sheet preview opens and dismisses', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: EurekaApp()));
+    await tester.pumpWidget(const ProviderScope(child: _GalleryHarness()));
 
     await tester.scrollUntilVisible(
       find.text('Open bottom sheet'),
@@ -55,6 +57,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        theme: AppTheme.dark,
         home: MediaQuery(
           data: const MediaQueryData(disableAnimations: true),
           child: const Scaffold(
@@ -84,4 +87,18 @@ void main() {
     );
     semantics.dispose();
   });
+}
+
+class _GalleryHarness extends ConsumerWidget {
+  const _GalleryHarness();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp(
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ref.watch(themeModeProvider),
+      home: const DesignSystemGalleryScreen(),
+    );
+  }
 }

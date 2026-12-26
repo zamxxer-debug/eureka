@@ -1,0 +1,68 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validOnboarding(answers) {
+      return answers is map
+        && answers.keys().hasOnly([
+          'goal',
+          'experience',
+          'trainingDaysPerWeek',
+          'equipment'
+        ])
+        && answers.keys().hasAll([
+          'goal',
+          'experience',
+          'trainingDaysPerWeek',
+          'equipment'
+        ])
+        && answers.goal in ['strength', 'muscle', 'generalFitness']
+        && answers.experience in ['beginner', 'intermediate', 'advanced']
+        && answers.trainingDaysPerWeek is int
+        && answers.trainingDaysPerWeek >= 2
+        && answers.trainingDaysPerWeek <= 6
+        && answers.equipment in ['fullGym', 'homeEquipment', 'bodyweightOnly'];
+    }
+
+    function validProfile(userId) {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'uid',
+          'email',
+          'onboardingCompleted',
+          'onboardingAnswers',
+          'createdAtEpochMillis',
+          'updatedAtEpochMillis'
+        ])
+        && data.keys().hasAll([
+          'uid',
+          'email',
+          'onboardingCompleted',
+          'onboardingAnswers',
+          'createdAtEpochMillis',
+          'updatedAtEpochMillis'
+        ])
+        && data.uid == userId
+        && data.email == request.auth.token.email
+        && data.onboardingCompleted == true
+        && validOnboarding(data.onboardingAnswers)
+        && data.createdAtEpochMillis is int
+        && data.updatedAtEpochMillis is int;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && validProfile(userId);
+      allow update: if isOwner(userId)
+        && validProfile(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAtEpochMillis == resource.data.createdAtEpochMillis
+        && request.resource.data.updatedAtEpochMillis >= resource.data.updatedAtEpochMillis;
+      allow delete: if false;
+    }
+  }
+}
