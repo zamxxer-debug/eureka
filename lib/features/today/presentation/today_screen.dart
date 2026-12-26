@@ -33,6 +33,40 @@ class TodayScreen extends ConsumerWidget {
           Text('Ready for today?', style: theme.textTheme.headlineMedium),
           const SizedBox(height: AppSpacing.x3),
           AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Quick actions', style: theme.textTheme.titleLarge),
+                const SizedBox(height: AppSpacing.x2),
+                Wrap(
+                  spacing: AppSpacing.x1,
+                  runSpacing: AppSpacing.x1,
+                  children: [
+                    AppButton(
+                      label: 'Log food',
+                      icon: Icons.restaurant,
+                      variant: AppButtonVariant.secondary,
+                      onPressed: () => context.go('/nutrition'),
+                    ),
+                    AppButton(
+                      label: 'Start cardio',
+                      icon: Icons.directions_run,
+                      variant: AppButtonVariant.secondary,
+                      onPressed: () => context.go('/cardio'),
+                    ),
+                    AppButton(
+                      label: 'Recovery',
+                      icon: Icons.favorite_outline,
+                      variant: AppButtonVariant.secondary,
+                      onPressed: () => context.go('/recovery'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.x3),
+          AppCard(
             child: Row(
               children: [
                 const AppProgressRing(

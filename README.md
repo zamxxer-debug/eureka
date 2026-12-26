@@ -53,5 +53,6 @@ verified Flutter stable release at setup was 3.50.4.
 
 The Firestore rules test package requires Node.js 24.12 or later. The current
 phase includes email authentication, onboarding, profile rules, a saved starter
-plan, offline-cached workout sessions, Today, and Progress. Cardio, nutrition,
-health integrations, engagement, and AI coaching remain future work.
+plan, offline-cached workout sessions, Today, Progress, nutrition search/logging,
+cardio location previews, and consent-based recovery health previews.
+Engagement and AI coaching remain future work.
