@@ -93,3 +93,51 @@ test('an account cannot change its stored creation time', async () => {
     }),
   );
 });
+
+test('completed workout sessions are owner-readable and owner-writable', async () => {
+  const db = testEnvironment
+    .authenticatedContext('member-1', { email: 'member@example.com' })
+    .firestore();
+  const session = {
+    id: 'session-1',
+    name: 'Custom strength workout',
+    status: 'completed',
+    startedAtEpochMillis: 100,
+    completedAtEpochMillis: 200,
+    exercises: [],
+  };
+
+  await assertSucceeds(
+    setDoc(doc(db, 'users/member-1/workoutSessions/session-1'), session),
+  );
+  await assertSucceeds(
+    getDoc(doc(db, 'users/member-1/workoutSessions/session-1')),
+  );
+});
+
+test('another account cannot read or write a workout session', async () => {
+  const writer = testEnvironment
+    .authenticatedContext('member-1', { email: 'member@example.com' })
+    .firestore();
+  const reader = testEnvironment
+    .authenticatedContext('member-2', { email: 'member-2@example.com' })
+    .firestore();
+  const session = {
+    id: 'session-1',
+    name: 'Custom strength workout',
+    status: 'completed',
+    startedAtEpochMillis: 100,
+    completedAtEpochMillis: 200,
+    exercises: [],
+  };
+
+  await assertSucceeds(
+    setDoc(doc(writer, 'users/member-1/workoutSessions/session-1'), session),
+  );
+  await assertFails(
+    getDoc(doc(reader, 'users/member-1/workoutSessions/session-1')),
+  );
+  await assertFails(
+    setDoc(doc(reader, 'users/member-1/workoutSessions/session-1'), session),
+  );
+});

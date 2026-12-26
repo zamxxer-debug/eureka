@@ -7,7 +7,9 @@ import '../core/firebase/firebase_providers.dart';
 import '../features/auth/presentation/auth_screen.dart';
 import '../features/design_system/presentation/design_system_gallery_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
-import '../features/onboarding/presentation/personalized_plan_screen.dart';
+import '../features/progress/presentation/progress_screen.dart';
+import '../features/today/presentation/today_screen.dart';
+import '../features/workouts/presentation/workout_library_screen.dart';
 import 'app_session.dart';
 import 'session_status_screens.dart';
 
@@ -28,7 +30,7 @@ final routerProvider = Provider.autoDispose<GoRouter>((ref) {
             data: (session) => switch (session.status) {
               AppSessionStatus.signedOut => '/auth',
               AppSessionStatus.onboardingRequired => '/onboarding',
-              AppSessionStatus.ready => '/plan',
+              AppSessionStatus.ready => '/today',
             },
             error: (error, stackTrace) => '/startup-error',
             loading: () => '/loading',
@@ -52,9 +54,15 @@ final routerProvider = Provider.autoDispose<GoRouter>((ref) {
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
+      GoRoute(path: '/plan', redirect: (context, state) => '/today'),
+      GoRoute(path: '/today', builder: (context, state) => const TodayScreen()),
       GoRoute(
-        path: '/plan',
-        builder: (context, state) => const PersonalizedPlanScreen(),
+        path: '/workouts',
+        builder: (context, state) => const WorkoutLibraryScreen(),
+      ),
+      GoRoute(
+        path: '/progress',
+        builder: (context, state) => const ProgressScreen(),
       ),
       if (kDebugMode)
         GoRoute(

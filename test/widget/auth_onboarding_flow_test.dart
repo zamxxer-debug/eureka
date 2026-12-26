@@ -85,16 +85,8 @@ void main() {
     await tester.tap(find.text('Create my plan'));
     await tester.pumpAndSettle();
 
-    expect(find.text('A plan that fits you.'), findsOneWidget);
-    expect(find.text('Strength foundations'), findsOneWidget);
-    expect(find.text('Upper body A'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Lower body B'),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.text('Lower body B'), findsOneWidget);
-    expect(find.textContaining('4 training days'), findsOneWidget);
+    expect(find.text('Ready for today?'), findsOneWidget);
+    expect(find.text('Start workout'), findsOneWidget);
   });
 
   testWidgets('invalid credentials produce an actionable error', (

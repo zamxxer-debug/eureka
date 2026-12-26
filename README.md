@@ -52,6 +52,6 @@ Dart 3.13 or later; go_router 18 also requires Flutter 3.44 or later. The
 verified Flutter stable release at setup was 3.50.4.
 
 The Firestore rules test package requires Node.js 24.12 or later. The current
-phase covers email authentication, onboarding, profile rules, and a saved
-starter plan. Fitness logging, production Firebase setup, and native device
-integrations remain future work.
+phase includes email authentication, onboarding, profile rules, a saved starter
+plan, offline-cached workout sessions, Today, and Progress. Cardio, nutrition,
+health integrations, engagement, and AI coaching remain future work.

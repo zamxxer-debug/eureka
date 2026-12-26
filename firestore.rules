@@ -54,6 +54,36 @@ service cloud.firestore {
         && data.updatedAtEpochMillis is int;
     }
 
+    function validWorkoutSession(userId) {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'id',
+          'name',
+          'status',
+          'startedAtEpochMillis',
+          'completedAtEpochMillis',
+          'exercises'
+        ])
+        && data.keys().hasAll([
+          'id',
+          'name',
+          'status',
+          'startedAtEpochMillis',
+          'exercises'
+        ])
+        && data.id is string
+        && data.id.size() > 0
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 120
+        && data.status == 'completed'
+        && data.startedAtEpochMillis is int
+        && data.completedAtEpochMillis is int
+        && data.completedAtEpochMillis >= data.startedAtEpochMillis
+        && data.exercises is list
+        && data.exercises.size() <= 30;
+    }
+
     match /users/{userId} {
       allow read: if isOwner(userId);
       allow create: if isOwner(userId) && validProfile(userId);
@@ -63,6 +93,14 @@ service cloud.firestore {
         && request.resource.data.createdAtEpochMillis == resource.data.createdAtEpochMillis
         && request.resource.data.updatedAtEpochMillis >= resource.data.updatedAtEpochMillis;
       allow delete: if false;
+
+      match /workoutSessions/{sessionId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && sessionId == request.resource.data.id
+          && validWorkoutSession(userId);
+        allow delete: if false;
+      }
     }
   }
 }
